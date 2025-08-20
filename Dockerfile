@@ -1,4 +1,4 @@
-FROM alpine:latest
+FROM alpine:3.19
 
 # meta
 LABEL \
@@ -9,8 +9,7 @@ LABEL \
 	org.label-schema.vcs-url="https://github.com/githubcdr/docker-unbound" \
 	org.label-schema.schema-version="1.0"
 
-RUN apk add --update --no-cache unbound curl ca-certificates s6 \
-            && curl -o /etc/unbound/root.hints https://www.internic.net/domain/named.cache
+RUN apk add --update --no-cache unbound s6
 
 # add files, this also creates the layout for the filesystem
 COPY files/root/ /
